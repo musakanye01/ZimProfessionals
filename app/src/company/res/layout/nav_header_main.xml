@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/nav_header_height"
+    android:fitsSystemWindows="true"
+    android:gravity="bottom"
+    android:orientation="vertical"
+    android:paddingLeft="@dimen/_16dp"
+    android:paddingTop="@dimen/_16dp"
+    android:paddingRight="@dimen/_16dp"
+    android:paddingBottom="@dimen/_16dp"
+    android:theme="@style/ThemeOverlay.AppCompat.Dark">
+
+<!--    <com.google.android.material.imageview.ShapeableImageView-->
+<!--        android:id="@+id/company_avatar"-->
+<!--        android:layout_width="@dimen/_80dp"-->
+<!--        android:layout_height="@dimen/_80dp"-->
+<!--        android:layout_marginTop="@dimen/_16dp"-->
+<!--        android:padding="2dp"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintHorizontal_bias="0"-->
+<!--        app:layout_constraintStart_toStartOf="parent"-->
+<!--        app:layout_constraintTop_toTopOf="parent"-->
+<!--        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.CornerSizeCircle"-->
+<!--        app:strokeColor="?attr/colorSecondary"-->
+<!--        app:strokeWidth="2dp"-->
+<!--        tools:srcCompat="@tools:sample/avatars" />-->
+
+<!--    <TextView-->
+<!--        android:id="@+id/text_company_name"-->
+<!--        style="@style/TextAppearance.MaterialComponents.Body1"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginTop="@dimen/_8dp"-->
+<!--        android:textColor="@android:color/black"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintHorizontal_bias="0"-->
+<!--        app:layout_constraintStart_toStartOf="@id/company_avatar"-->
+<!--        app:layout_constraintTop_toBottomOf="@id/company_avatar"-->
+<!--        tools:text="@string/sample_company_name" />-->
+
+<!--    <TextView-->
+<!--        android:id="@+id/text_company_email"-->
+<!--        style="@style/TextAppearance.MaterialComponents.Caption"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginTop="@dimen/_8dp"-->
+<!--        android:layout_marginBottom="@dimen/_16dp"-->
+<!--        android:textColor="@android:color/black"-->
+<!--        app:layout_constraintBottom_toBottomOf="parent"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintHorizontal_bias="0"-->
+<!--        app:layout_constraintStart_toStartOf="@id/text_company_name"-->
+<!--        app:layout_constraintTop_toBottomOf="@id/text_company_name"-->
+<!--        tools:text="@string/sample_company_email" />-->
+
+<!--    <androidx.appcompat.widget.AppCompatImageView-->
+<!--        android:id="@+id/edit_profile"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        app:layout_constraintBottom_toBottomOf="@id/company_avatar"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintHorizontal_bias="1"-->
+<!--        app:layout_constraintStart_toEndOf="@id/company_avatar"-->
+<!--        app:layout_constraintTop_toTopOf="@id/company_avatar"-->
+<!--        app:srcCompat="@drawable/ic_edit" />-->
+
+<!--    <com.google.android.material.divider.MaterialDivider-->
+<!--        android:id="@+id/divider"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginTop="@dimen/_16dp"-->
+<!--        app:layout_constraintBottom_toBottomOf="parent"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintStart_toStartOf="parent"-->
+<!--        app:layout_constraintTop_toBottomOf="@id/text_company_email" />-->
+
+</androidx.constraintlayout.widget.ConstraintLayout>

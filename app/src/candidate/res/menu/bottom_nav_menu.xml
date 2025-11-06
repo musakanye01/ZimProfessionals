@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/dashboard"
+        android:icon="@drawable/ic_dashboard"
+        android:contentDescription="@string/title_dashboard"
+        android:title="@string/title_dashboard" />
+
+    <item
+        android:id="@+id/job"
+        android:icon="@drawable/ic_job"
+        android:contentDescription="@string/title_jobs"
+        android:title="@string/title_jobs" />
+
+    <item
+        android:id="@+id/profile"
+        android:icon="@drawable/ic_profile"
+        android:contentDescription="@string/title_profile"
+        android:title="@string/title_profile" />
+
+</menu>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/welcome_nav_graph.xml"
+    app:startDestination="@id/userTypeFragment">
+
+    <fragment
+        android:id="@+id/userTypeFragment"
+        android:name="com.app.zimprofessionals.auth.UserTypeFragment"
+        android:label="fragment_user_type"
+        tools:layout="@layout/fragment_user_type">
+        <action
+            android:id="@+id/toLoginTypeFragment"
+            app:destination="@id/loginTypeFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/loginTypeFragment"
+        android:name="com.app.zimprofessionals.auth.LoginTypeFragment"
+        android:label="fragment_login_type"
+        tools:layout="@layout/fragment_login_type" />
+</navigation>

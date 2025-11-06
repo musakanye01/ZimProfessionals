@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="job"
+            type="com.app.zimprofessionals.model.Job" />
+    </data>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:context=".jobs.JobDetailFragment">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_16dp">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/icon_flag"
+                android:layout_width="@dimen/_80dp"
+                android:layout_height="@dimen/_80dp"
+                android:layout_marginTop="@dimen/_16dp"
+                android:padding="@dimen/_1dp"
+                android:scaleType="fitXY"
+                app:strokeWidth="@dimen/_1dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.CornerSizeCircle"
+                tools:srcCompat="@tools:sample/avatars" />
+
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/over_layout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16dp"
+                android:layout_marginTop="@dimen/_8dp"
+                app:layout_constraintEnd_toEndOf="@id/text_job_title"
+                android:orientation="horizontal"
+                app:layout_constraintStart_toStartOf="@id/text_job_title"
+                app:layout_constraintTop_toBottomOf="@id/text_job_title">
+
+                <TextView
+                    android:id="@+id/text_company_industry"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/_8dp"
+                    android:maxLines="1"
+                    android:text="@{job.employerIndustry}"
+                    android:textAppearance="?attr/textAppearanceBody2"
+                    tools:text="@string/sample_company_industry" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/_8dp"
+                    android:layout_weight="0.2"
+                    android:text="@string/symbol_dash"
+                    android:textAppearance="?attr/textAppearanceBody2" />
+
+                <TextView
+                    android:id="@+id/text_date_listed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/_16dp"
+                    android:layout_weight="1"
+                    android:maxLines="1"
+                    android:text="@{job.dateListed}"
+                    android:textAppearance="?attr/textAppearanceBody2"
+                    tools:text="@string/sample_date_listed" />
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <TextView
+                android:id="@+id/text_job_title"
+                style="@style/TextAppearance.MaterialComponents.Headline6"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16dp"
+                android:layout_marginEnd="@dimen/_8dp"
+                android:maxLines="1"
+                android:text="@{job.title}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/icon_flag"
+                tools:text="@string/sample_job_title" />
+
+
+            <TextView
+                android:id="@+id/text_job_salary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8dp"
+                android:textAppearance="?attr/textAppearanceCaption"
+                amount="@{job}"
+                app:layout_constraintEnd_toEndOf="@id/over_layout"
+                app:layout_constraintStart_toStartOf="@id/over_layout"
+                app:layout_constraintTop_toBottomOf="@id/over_layout"
+                tools:text="@string/sample_pay" />
+
+            <com.google.android.material.divider.MaterialDivider
+                android:id="@+id/divider"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16dp"
+                android:layout_marginTop="@dimen/_16dp"
+                android:layout_marginEnd="@dimen/_16dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/text_job_salary" />
+
+            <TextView
+                android:id="@+id/title_job_type"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16dp"
+                android:text="@string/title_job_type"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginStart="@dimen/_16dp"
+                android:textAppearance="?attr/textAppearanceCaption"
+                app:layout_constraintTop_toBottomOf="@id/divider"
+                tools:layout_editor_absoluteX="78dp" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chip_group_job_type"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8dp"
+                android:layout_marginEnd="@dimen/_16dp"
+                android:clickable="false"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@id/title_job_type"
+                app:layout_constraintTop_toBottomOf="@id/title_job_type"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_full_time"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:enabled="false"
+                    android:text="@string/title_full_time"
+                    jobType="@{job.jobType}" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_part_time"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:enabled="false"
+                    android:text="@string/title_part_time"
+                    jobType="@{job.jobType}" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_casual"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:enabled="false"
+                    android:text="@string/title_casual"
+                    jobType="@{job.jobType}" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_project"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:enabled="false"
+                    android:text="@string/title_project"
+                    jobType="@{job.jobType}" />
+            </com.google.android.material.chip.ChipGroup>
+
+            <TextView
+                android:id="@+id/title_experience_level"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16dp"
+                android:text="@string/title_experience_level"
+                android:textAppearance="?attr/textAppearanceCaption"
+                app:layout_constraintStart_toStartOf="@id/title_job_type"
+                app:layout_constraintTop_toBottomOf="@id/chip_group_job_type" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chip_group_experience_level"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8dp"
+                android:layout_marginEnd="@dimen/_16dp"
+                android:clickable="false"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@id/chip_group_job_type"
+                app:layout_constraintTop_toBottomOf="@id/title_experience_level"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_entry"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:enabled="false"
+                    android:text="@string/title_entry"
+                    app:experienceLevel="@{job.experienceLevel}" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_mid"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:enabled="false"
+                    android:text="@string/title_mid"
+                    app:experienceLevel="@{job.experienceLevel}" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_mid_to_senior"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:enabled="false"
+                    android:text="@string/title_mid_senior"
+                    app:experienceLevel="@{job.experienceLevel}" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_senior"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:enabled="false"
+                    android:text="@string/title_senior"
+                    app:experienceLevel="@{job.experienceLevel}" />
+            </com.google.android.material.chip.ChipGroup>
+
+            <TextView
+                android:id="@+id/title_skills"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16dp"
+                android:text="@string/title_skills"
+                android:textAppearance="?attr/textAppearanceCaption"
+                android:visibility="@{job.skill1Name != null || job.skill2Name != null? View.VISIBLE : View.GONE}"
+                app:layout_constraintStart_toStartOf="@id/chip_group_experience_level"
+                app:layout_constraintTop_toBottomOf="@id/chip_group_experience_level" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chip_group_skills"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8dp"
+                android:layout_marginEnd="@dimen/_16dp"
+                android:orientation="horizontal"
+                android:visibility="@{job.skill1Name != null || job.skill2Name != null? View.VISIBLE : View.GONE}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@id/title_skills"
+                android:clickable="false"
+                app:layout_constraintTop_toBottomOf="@id/title_skills"
+                app:singleLine="false">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/skill1"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:text="@{job.skill1Name}"
+                    android:visibility="@{job.skill1Name != null ? View.VISIBLE : View.GONE}" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/skill2"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:focusable="false"
+                    android:clickable="false"
+                    android:text="@{job.skill2Name}"
+                    android:visibility="@{job.skill2Name != null ? View.VISIBLE : View.GONE}" />
+
+            </com.google.android.material.chip.ChipGroup>
+
+            <com.google.android.material.divider.MaterialDivider
+                android:id="@+id/divider2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16dp"
+                android:layout_marginTop="@dimen/_16dp"
+                android:layout_marginEnd="@dimen/_16dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/chip_group_skills" />
+
+            <TextView
+                android:id="@+id/title_job_description"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16dp"
+                android:text="@string/title_job_description"
+                android:textAppearance="?attr/textAppearanceCaption"
+                app:layout_constraintStart_toStartOf="@id/chip_group_experience_level"
+                app:layout_constraintTop_toBottomOf="@id/divider2" />
+
+            <TextView
+                android:id="@+id/text_job_description"
+                style="@style/TextAppearance.MaterialComponents.Body2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8dp"
+                android:layout_marginEnd="@dimen/_16dp"
+                android:layout_marginBottom="@dimen/_16dp"
+                android:maxLines="15"
+                android:text="@{job.description}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@id/title_job_description"
+                app:layout_constraintTop_toBottomOf="@id/title_job_description"
+                tools:text="@string/sample_job_description" />
+
+            <com.google.android.material.divider.MaterialDivider
+                android:id="@+id/divider3"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16dp"
+                android:layout_marginTop="@dimen/_16dp"
+                android:layout_marginEnd="@dimen/_16dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/text_job_description" />
+
+            <TextView
+                android:id="@+id/title_application_deadline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16dp"
+                android:text="@string/title_deadline"
+                android:textAppearance="?attr/textAppearanceCaption"
+                app:layout_constraintStart_toStartOf="@id/divider3"
+                app:layout_constraintTop_toBottomOf="@id/divider3" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/icon_calendar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/ic_calendar"
+                app:layout_constraintStart_toStartOf="@id/title_application_deadline"
+                app:layout_constraintTop_toBottomOf="@id/title_application_deadline" />
+
+            <TextView
+                android:id="@+id/text_application_deadline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_8dp"
+                android:text="@{job.applicationDeadline}"
+                android:textAppearance="?attr/textAppearanceBody2"
+                app:layout_constraintBottom_toBottomOf="@id/icon_calendar"
+                app:layout_constraintStart_toEndOf="@id/icon_calendar"
+                app:layout_constraintTop_toTopOf="@id/icon_calendar"
+                tools:text="@string/sample_deadline" />
+
+            <TextView
+                android:id="@+id/title_location"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16dp"
+                android:text="@string/title_location"
+                android:textAppearance="?attr/textAppearanceCaption"
+                app:layout_constraintStart_toStartOf="@id/icon_calendar"
+                app:layout_constraintTop_toBottomOf="@id/icon_calendar" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/icon_location"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8dp"
+                android:layout_marginBottom="@dimen/_16dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/ic_location"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="@id/title_location"
+                app:layout_constraintTop_toBottomOf="@id/title_location" />
+
+            <TextView
+                android:id="@+id/text_location"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_8dp"
+                android:textAppearance="?attr/textAppearanceBody2"
+                app:layout_constraintBottom_toBottomOf="@id/icon_location"
+                app:layout_constraintStart_toEndOf="@id/icon_location"
+                app:layout_constraintTop_toTopOf="@id/icon_location"
+                tools:text="@string/sample_location" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </androidx.core.widget.NestedScrollView>
+</layout>

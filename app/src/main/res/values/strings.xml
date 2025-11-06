@@ -1,0 +1,258 @@
+<resources>
+    <string name="app_name">Zim Professionals</string>
+    <string name="user_type_fragment">UserTypeFragment</string>
+    <string name="fragment_login_type">FragmentLoginType</string>
+    <string name="fragment_login">FragmentLogin</string>
+    <string name="fragment_register">FragmentRegister</string>
+    <string name="fragment_container">Fragment Container</string>
+    <string name="hint_email_address">Email Address</string>
+    <string name="title_required">Required</string>
+    <string name="hint_password">Password</string>
+    <string name="action_login">Login</string>
+    <string name="title_login_with">Login With</string>
+    <string name="action_login_with_google">Login with Google Account</string>
+    <string name="action_login_with_appleId">Login with Apple id</string>
+    <string name="action_login_with_facebook">Login with Facebook</string>
+    <string name="action_forgot_password">Forgot Password</string>
+    <string name="title_not_a_member">Not a member?</string>
+    <string name="action_register">Register</string>
+    <string name="account_deleted">Your request has been received successfully and will be processed within the next 7 days</string>
+    <string name="confirm_account_deletion">This form is a request for us to permanently delete your account and all your information.This action is NOT reversible.\n\nIf this is not what you want to do, please click \"Cancel"\ below to close this dialog.However, if this is what you would like to do, please click 'Delete My account' below.</string>
+    <string name="app_logo">Application Logo</string>
+    <string name="title_zim">ZIM</string>
+    <string name="title_professionals">PROFESSIONALS</string>
+    <string name="tagline">Connecting businesses with local professionals</string>
+    <string name="title_dashboard">Dashboard</string>
+    <string name="title_feed">Feed</string>
+    <string name="title_jobs">Jobs</string>
+    <string name="action_individual">Individual</string>
+    <string name="action_company">Company</string>
+    <string name="title_sign_up_with">Sign up with</string>
+    <string name="action_sign_up">Sign Up</string>
+    <string name="hint_confirm_password">Confirm Password</string>
+    <string name="hint_first_name">First Name</string>
+    <string name="hint_last_name">Last Name</string>
+    <string name="error_empty_field">Field cannot be empty</string>
+    <string name="sample_course_title">Sample Course title</string>
+    <string name="sample_tutor_name">Tutor Name</string>
+    <string name="sample_course_summary">Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum</string>
+    <string name="action_watch_course_video">Watch</string>
+    <string name="action_save_course_video">Save</string>
+    <string name="course_video_thumbnail">Course Video Thumbnail</string>
+    <string name="feed_item_overflow_menu">Feed item overflow menu</string>
+    <string name="action_thumbs_up">Like Course</string>
+    <string name="action_search">Search</string>
+    <string name="title_all_jobs">All Jobs</string>
+    <string name="action_filter_jobs">Filter Jobs</string>
+    <string name="sample_company_name">Company Name</string>
+    <string name="sample_date_listed">3 days ago</string>
+    <string name="symbol_dash">-</string>
+    <string name="sample_job_title">Sample Job Title</string>
+    <string name="sample_job_type">Contract</string>
+    Ipsum Lorem Ipsum Ipsum Lorem Ipsum Ipsum Lorem Ipsum
+    <string name="sample_job_description">Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum
+        Lorem Ipsum Lorem Ipsum Lorem Ipsum  Ipsum Lorem Ipsum  Ipsum Lorem
+        Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum
+        Lorem Ipsum Lorem Ipsum Lorem Ipsum  Ipsum Lorem Ipsum  Ipsum Lorem
+        IpsumLorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum
+        Lorem Ipsum Lorem Ipsum Lorem Ipsum  Ipsum Lorem Ipsum  Ipsum Lorem
+        IpsumLorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum
+        Lorem Ipsum Lorem Ipsum Lorem Ipsum  Ipsum Lorem Ipsum  Ipsum Lorem
+        IpsumLorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum
+        Lorem Ipsum Lorem Ipsum Lorem Ipsum  Ipsum Lorem Ipsum  Ipsum Lorem
+        IpsumLorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum
+        Lorem Ipsum Lorem Ipsum Lorem Ipsum  Ipsum Lorem Ipsum  Ipsum Lorem
+        IpsumLorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum
+        Lorem Ipsum Lorem Ipsum Lorem Ipsum  Ipsum Lorem Ipsum  Ipsum Lorem
+        Ipsum</string>
+    <string name="action_apply">Apply</string>
+    <string name="job_item_overflow_menu">Job Item Overflow Menu</string>
+    <string name="action_star_job">Star Job</string>
+    <string name="title_job_type">Job Type</string>
+    <string name="title_full_time">Full Time</string>
+    <string name="title_part_time">Part Time</string>
+    <string name="title_casual">Casual</string>
+    <string name="title_project">Project</string>
+    <string name="sample_pay">$USD 3000/month</string>
+    <string name="title_experience_level">Experience Level</string>
+    <string name="title_junior">Junior</string>
+    <string name="title_mid">Mid</string>
+    <string name="title_mid_senior">Mid to Senior</string>
+    <string name="title_job_description">Description</string>
+    <string name="title_senior">Senior</string>
+    <string name="title_location">Location</string>
+    <string name="sample_location">Brisbane, Australia</string>
+    <string name="title_entry">Entry</string>
+    <string name="hint_company_name">Company Name</string>
+    <string name="action_delete_job">Delete Job</string>
+    <string name="action_view_applicants">12 applicants</string>
+    <string name="sample_job_category">UI Design</string>
+    <string name="action_open_nav_drawer">Open Navigation Drawer</string>
+    <string name="title_more">More</string>
+    <string name="hint_job_title">Job Title</string>
+    <string name="hint_job_type">Job Type</string>
+    <string name="hint_experience_level">Experience Level</string>
+    <string name="hint_currency">Currency</string>
+    <string name="hint_amount">Amount</string>
+    <string name="hint_application_deadline">Application Deadline</string>
+    <string name="hint_date">yy-mm-dd</string>
+    <string name="hint_job_status">Job Status</string>
+    <string name="hint_salary">Salary</string>
+    <string name="hint_job_description">Job Description</string>
+    <string name="action_post_job">Post Job</string>
+    <string name="action_add_new_job">Add Job</string>
+    <string name="title_update_job">Update Job</string>
+    <string name="title_activity_login">Login Activity</string>
+    <string name="title_activity_register">Register Activity</string>
+    <string name="title_profile">Profile</string>
+    <string name="title_job_details">Job Details</string>
+    <string name="sample_email_address">sample@email.com</string>
+    <string name="hint_hourly_rate">Hourly Rate</string>
+    <string name="hint_profession">Profession</string>
+    <string name="hint_professional_summary">Professional Summary</string>
+    <string name="action_save">Save</string>
+    <string name="sample_profession">Android Developer</string>
+    <string name="hint_cover_letter">Type</string>
+    <string name="action_submit">Submit</string>
+    <string name="title_current_jobs">Current Jobs</string>
+    <string name="no_jobs_count">0</string>
+    <string name="action_view_all_jobs">View all jobs</string>
+    <string name="title_applied_jobs">Applied Jobs</string>
+    <string name="title_this_week">This Week</string>
+    <string name="title_this_month">This month</string>
+    <string name="title_today">Today</string>
+    <string name="action_expand_applied_jobs">Expand</string>
+    <string name="title_applied">Applied</string>
+    <string name="title_general">General</string>
+    <string name="title_applicants">Applicants</string>
+    <string name="sample_company_email">sample@mycompany.com</string>
+    <string name="action_view_cover_letter">View Cover Letter</string>
+    <string name="title_create_new_job">Create Job</string>
+    <string name="title_cover_letter">Cover Letter</string>
+    <string name="sample_telephone">(+263) 777 37856</string>
+    <string name="title_address">Address</string>
+    <string name="title_about_us">About Us</string>
+    <string name="sample_address">23456 Mountain Estates, California USA</string>
+    <string name="title_edit_profile">Edit Profile</string>
+    <string name="hint_telephone">Telephone</string>
+    <string name="title_input_type_telephone">e.g. (+ Country Code ) XXXXX</string>
+    <string name="hint_address">Address</string>
+    <string name="hint_about_us">About Us</string>
+    <string name="action_update_profile">Update Profile</string>
+    <string name="sample_first_name">First Name</string>
+    <string name="sample_name">Firstname Surname</string>
+    <string name="sample_user_email">user@email.com</string>
+    <string name="title_skills">Skills</string>
+    <string name="title_skill1">Git</string>
+    <string name="title_angular">Angular</string>
+    <string name="title_react">React Native</string>
+    <string name="title_bootstrap">Bootstrap</string>
+    <string name="title_professional_summary">Professional Summary</string>
+    <string name="title_hourly_rate">Rate</string>
+    <string name="sample_rate">USD $100/ hour</string>
+    <string name="error_password_syntax">Password should consist of an uppercase letter, lowercase letter, number and special character.</string>
+    <string name="title_deadline">Application Deadline</string>
+    <string name="sample_deadline">13 November 2022</string>
+    <string name="error_invalid_email">Please enter a valid email address e.g. username@domain.com</string>
+    <string name="error_passwords_should_match">Passwords do not match</string>
+    <string name="hint_select_skills">Select a skill</string>
+    <string name="sample_company_industry">Information Technology</string>
+    <string name="hint_top_skills">Select at least 3 skills</string>
+    <string name="hint_skills">Skills</string>
+    <string name="hint_city">City</string>
+    <string name="hint_company_industry">Industry</string>
+    <string name="hint_country">Country</string>
+    <string name="title_industry">Industry</string>
+    <string name="hint_another_skill">Select another skill</string>
+    <string name="title_not_listed">Not Listed</string>
+    <string name="title_active">Active</string>
+    <string name="title_on_hold">On Hold</string>
+    <string name="title_closed">Closed</string>
+    <string name="hint_job_skill">Skill Required</string>
+    <string name="app_name_company">ZimProfessionals: Companies</string>
+    <string name="app_name_candidate">ZimProfessionals</string>
+    <string name="select_date">Double Click to Select Date</string>
+    <string name="title_empty_string" />
+    <string name="title_applicant">applicant</string>
+    <string name="title_usd">USD</string>
+    <string name="title_aud">AUD</string>
+    <string name="action_update_job">Update Job</string>
+    <string name="title_select_date">Select Date</string>
+    <string name="sample_count">23</string>
+    <string name="sample_professions">Angular Developers</string>
+    <string name="title_home">Home</string>
+    <string name="title_candidates">Candidates</string>
+    <string name="sample_experience_level">Senior</string>
+    <string name="hint_professionLevel">Profession Level</string>
+    <string name="action_like_job">Like Job</string>
+    <string name="error_liking_job">"The requested operation could not be completed. "</string>
+    <string name="error_camera_permission">Error requesting camera permission</string>
+    <string name="error_capturing_image">Oops. Your image could not be saved</string>
+    <string name="title_browse_profession">Browse by profession</string>
+    <string name="view_candidates_by_profession">View Candidates By Profession</string>
+    <string name="title_browse_experience">Browse by experience</string>
+    <string name="view_candidates_by_experience">View candidates by experience</string>
+    <string name="title_browse_skills">Browse by skills</string>
+    <string name="view_candidates_by_skill">View candidates by skills</string>
+    <string name="title_browse_rating">Browse by rating</string>
+    <string name="view_candidates_by_rating">View candidates by rating</string>
+    <string name="title_any">Any</string>
+    <string name="title_one_plus">1+</string>
+    <string name="title_two_plus">2+</string>
+    <string name="title_three_plus">3+</string>
+    <string name="title_four_plus">4+</string>
+    <string name="title_no_applied_jobs">You have no jobs you have applied for. Once you have applied for jobs, they will show up here.</string>
+    <string name="error_updating_profile_image">Failed to update your profile image</string>
+    <string name="action_delete_account">Delete Account</string>
+    <string name="title_confirm_account_deletion">Are you sure you want to delete your account</string>
+    <string name="title_cancel">Cancel</string>
+    <string name="title_delete_account">Delete Account</string>
+    <string name="title_confirm">Confirm</string>
+    <string name="hint_comments">Comments</string>
+    <string name="error_deleting_account">An error occurred deleting your account</string>
+    <string name="title_ok">OK</string>
+    <string name="action_continue">Continue</string>
+    <string name="title_select_profile_image">Profile Image</string>
+    <string name="title_camera">Camera</string>
+    <string name="title_gallery">Gallery</string>
+
+    <string-array name="filter_options">
+        <item>All Jobs</item>
+        <item>Liked Jobs</item>
+    </string-array>
+
+    <string-array name="job_type">
+        <item>Full Time</item>
+        <item>Part Time</item>
+        <item>Casual</item>
+        <item>Project</item>
+    </string-array>
+
+    <string-array name="experience_level">
+        <item>Entry</item>
+        <item>Mid</item>
+        <item>Mid to Senior</item>
+        <item>Senior</item>
+    </string-array>
+
+    <string-array name="rating">
+        <item>ANY</item>
+        <item>1+</item>
+        <item>2+</item>
+        <item>3+</item>
+        <item>4+</item>
+    </string-array>
+
+    <string-array name="job_status">
+        <item>Not Listed</item>
+        <item>Active</item>
+        <item> On Hold</item>
+        <item> Closed</item>
+    </string-array>
+
+    <string-array name="currency">
+        <item>USD</item>
+        <item>AUD</item>
+    </string-array>
+
+</resources>

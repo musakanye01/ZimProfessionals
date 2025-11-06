@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/blue"
+        android:drawable="@drawable/blue_grad" />
+
+    <item
+        android:id="@+id/orange"
+        android:drawable="@drawable/orange_grad" />
+
+</layer-list>

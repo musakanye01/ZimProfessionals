@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="job"
+            type="com.app.zimprofessionals.model.Job" />
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_job"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/_8dp"
+        android:checkable="false"
+        android:clickable="true"
+        android:focusable="true"
+        app:cardCornerRadius="@dimen/_10dp"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/job_item_stroke_color"
+        app:strokeWidth="1dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/item_loading_indicator"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:indeterminate="true"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/over_layout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16dp"
+                android:layout_marginTop="@dimen/_16dp"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toStartOf="@+id/icon_flag"
+                app:layout_constraintHorizontal_bias="0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView
+                    android:id="@+id/text_company_industry"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/_8dp"
+                    android:layout_weight="1"
+                    android:maxLines="1"
+                    android:text="@{job.employerIndustry}"
+                    android:textAppearance="?attr/textAppearanceOverline"
+                    tools:text="@string/sample_company_industry" />
+
+                <TextView
+                    android:id="@+id/text_dash"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/_8dp"
+                    android:layout_weight="0.2"
+                    android:text="@string/symbol_dash"
+                    android:textAppearance="?attr/textAppearanceOverline" />
+
+                <TextView
+                    android:id="@+id/text_date_listed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/_16dp"
+                    android:layout_weight="1"
+                    android:maxLines="1"
+                    android:text="@{job.dateListed}"
+                    android:textAppearance="?attr/textAppearanceOverline"
+                    tools:text="@string/sample_date_listed" />
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/icon_flag"
+                android:layout_width="@dimen/_40dp"
+                android:layout_height="@dimen/_40dp"
+                android:layout_marginEnd="@dimen/_16dp"
+                android:scaleType="fitXY"
+                app:strokeWidth="@dimen/_1dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/over_layout"
+                app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.CornerSizeCircle"
+                tools:srcCompat="@tools:sample/avatars" />
+
+            <TextView
+                android:id="@+id/text_job_title"
+                style="@style/TextAppearance.MaterialComponents.Headline6"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8dp"
+                android:layout_marginEnd="@dimen/_16dp"
+                android:maxLines="1"
+                android:text="@{job.title}"
+                app:layout_constraintEnd_toStartOf="@+id/icon_flag"
+                app:layout_constraintStart_toStartOf="@id/over_layout"
+                app:layout_constraintTop_toBottomOf="@id/over_layout"
+                tools:text="@string/sample_job_title" />
+
+
+            <TextView
+                android:id="@+id/text_job_type"
+                style="@style/TextAppearance.MaterialComponents.Body2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8dp"
+                android:maxLines="1"
+                android:text="@{job.jobType}"
+                app:layout_constraintEnd_toEndOf="@+id/text_job_title"
+                app:layout_constraintStart_toStartOf="@id/text_job_title"
+                app:layout_constraintTop_toBottomOf="@id/text_job_title"
+                tools:text="@string/sample_job_type" />
+
+            <HorizontalScrollView
+                android:id="@+id/horizontal_scroll_view"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8dp"
+                android:layout_marginEnd="@dimen/_16dp"
+                android:scrollbars="none"
+                android:clickable="true"
+                android:focusable="true"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@id/text_job_type"
+                app:layout_constraintTop_toBottomOf="@id/text_job_type">
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chip_group_skills"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:visibility="@{job.skill1Name != null || job.skill2Name != null? View.VISIBLE : View.GONE}"
+                    app:singleLine="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/skill1"
+                        style="@style/Widget.MaterialComponents.Chip.Choice"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:clickable="false"
+                        android:text="@{job.skill1Name}"
+                        android:visibility="@{job.skill1Name != null ? View.VISIBLE : View.GONE}" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/skill2"
+                        style="@style/Widget.MaterialComponents.Chip.Choice"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:clickable="false"
+                        android:text="@{job.skill2Name}"
+                        android:visibility="@{job.skill2Name != null ? View.VISIBLE : View.GONE}" />
+
+                </com.google.android.material.chip.ChipGroup>
+            </HorizontalScrollView>
+
+
+            <TextView
+                android:id="@+id/text_job_description"
+                style="@style/TextAppearance.MaterialComponents.Body2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8dp"
+                android:layout_marginEnd="@dimen/_16dp"
+                android:maxLines="2"
+                android:text="@{job.description}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@id/text_job_type"
+                app:layout_constraintTop_toBottomOf="@id/horizontal_scroll_view"
+                tools:text="@string/sample_job_description" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_apply"
+                style="?attr/borderlessButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16dp"
+                android:layout_marginBottom="@dimen/_8dp"
+                android:text="@{job}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="@id/text_job_description"
+                app:layout_constraintTop_toBottomOf="@id/text_job_description"
+                tools:text="@string/action_apply" />
+
+            <ImageView
+                android:id="@+id/icon_like_job"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_16dp"
+                android:clickable="true"
+                android:contentDescription="@string/action_like_job"
+                android:focusable="true"
+                android:src="@{job.liked}"
+                app:layout_constraintBottom_toBottomOf="@id/btn_apply"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/btn_apply"
+                tools:src="@drawable/ic_thumbs_up_outlined" />
+
+            <!--        <ImageView-->
+            <!--            android:id="@+id/icon_overflow"-->
+            <!--            android:layout_width="wrap_content"-->
+            <!--            android:layout_height="wrap_content"-->
+            <!--            android:layout_marginEnd="@dimen/_8dp"-->
+            <!--            android:clickable="true"-->
+            <!--            android:contentDescription="@string/job_item_overflow_menu"-->
+            <!--            android:focusable="true"-->
+            <!--            app:layout_constraintBottom_toBottomOf="@id/btn_apply"-->
+            <!--            app:layout_constraintEnd_toEndOf="parent"-->
+            <!--            app:layout_constraintTop_toTopOf="@id/btn_apply"-->
+            <!--            tools:src="@drawable/ic_more" />-->
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+</layout>

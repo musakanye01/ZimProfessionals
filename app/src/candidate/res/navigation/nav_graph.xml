@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_nav_graph"
+    app:startDestination="@id/dashboard">
+
+    <fragment
+        android:id="@+id/dashboard"
+        android:name="com.app.zimprofessionals.dashboard.DashboardFragment"
+        tools:layout="@layout/fragment_dashboard">
+        <action
+            android:id="@+id/toJobDetailFragment"
+            app:destination="@id/jobDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/job"
+        android:name="com.app.zimprofessionals.jobs.JobFragment"
+        tools:layout="@layout/fragment_job">
+        <action
+            android:id="@+id/toJobDetailFragment"
+            app:destination="@id/jobDetailFragment" />
+        <action
+            android:id="@+id/toApplyFragment"
+            app:destination="@id/applyFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/jobDetailFragment"
+        android:name="com.app.zimprofessionals.jobs.JobDetailFragment"
+        tools:layout="@layout/fragment_job_detail">
+
+        <argument
+            android:name="jobId"
+            app:argType="string" />
+        <action
+            android:id="@+id/toApplyFragment"
+            app:destination="@id/applyFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/profile"
+        android:name="com.app.zimprofessionals.profile.ProfileFragment"
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/toEditProfileFragment"
+            app:destination="@id/editProfileFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/applyFragment"
+        android:name="com.app.zimprofessionals.apply.ApplyFragment"
+        tools:layout="@layout/fragment_apply">
+
+        <argument
+            android:name="jobId"
+            app:argType="string" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/editProfileFragment"
+        android:name="com.app.zimprofessionals.profile.EditProfileFragment"
+        android:label="Edit Profile"
+        tools:layout="@layout/fragment_edit_profile">
+        <action
+            android:id="@+id/toDeleteAccountFragment"
+            app:destination="@id/deleteAccountFragment" />
+        <action
+            android:id="@+id/toImageChooserFragment"
+            app:destination="@id/imageChooserFragment" />
+    </fragment>
+    <dialog
+        android:id="@+id/deleteAccountFragment"
+        android:name="com.app.zimprofessionals.account.DeleteAccountFragment"
+        android:label="Delete Account"
+        tools:layout="@layout/fragment_delete_account">
+        <action
+            android:id="@+id/toDeleteAccountResultFragment"
+            app:destination="@id/deleteAccountResultFragment" />
+    </dialog>
+    <dialog
+        android:id="@+id/deleteAccountResultFragment"
+        android:name="com.app.zimprofessionals.account.DeleteAccountResultFragment"
+        android:label="Account Successfully Deleted"
+        tools:layout="@layout/fragment_delete_account_result">
+
+        <argument
+            android:name="deletionResult"
+            app:argType="string" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/imageChooserFragment"
+        android:name="com.app.zimprofessionals.profile.ImageChooserFragment"
+        android:label="Choose Image"
+        tools:layout="@layout/fragment_image_chooser" />
+
+</navigation>

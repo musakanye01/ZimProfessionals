@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group
+        android:id="@+id/group_general"
+        android:checkableBehavior="single">
+
+        <item
+            android:id="@+id/home"
+            android:checked="true"
+            android:icon="@drawable/ic_home"
+            android:title="@string/title_home" />
+        <item
+            android:id="@+id/job"
+            android:icon="@drawable/ic_job"
+            android:title="@string/title_jobs" />
+
+        <item
+            android:id="@+id/profile"
+            android:icon="@drawable/ic_person_white"
+            android:title="@string/title_profile" />
+    </group>
+
+</menu>

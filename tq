@@ -1,0 +1,106 @@
+warning: in the working copy of 'app/src/candidate/java/com/app/zimprofessionals/jobs/data/JobRepository.kt', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/app/src/candidate/java/com/app/zimprofessionals/jobs/data/JobRepository.kt b/app/src/candidate/java/com/app/zimprofessionals/jobs/data/JobRepository.kt[m
+[1mindex 3474e73..8037fa5 100644[m
+[1m--- a/app/src/candidate/java/com/app/zimprofessionals/jobs/data/JobRepository.kt[m
+[1m+++ b/app/src/candidate/java/com/app/zimprofessionals/jobs/data/JobRepository.kt[m
+[36m@@ -16,44 +16,45 @@[m [mclass JobRepository @Inject constructor([m
+     AbstractJobRepository {[m
+ [m
+     @RequiresApi(Build.VERSION_CODES.O)[m
+[31m-    override suspend fun getJobs(filterType: JobFilterType): Result<JobResponse>  = wrapEspressoIdlingResource{[m
+[31m-        val result = dataSource.getJobs()[m
+[31m-[m
+[31m-        //format the dateListed[m
+[31m-        result.getOrElse {[m
+[31m-            return Result.failure(it)[m
+[31m-        }.items.forEach { job ->[m
+[31m-            job.run { formatDateListed() }[m
+[31m-        }[m
+[32m+[m[32m    override suspend fun getJobs(filterType: JobFilterType): Result<JobResponse> =[m
+[32m+[m[32m        wrapEspressoIdlingResource {[m
+[32m+[m[32m            val result = dataSource.getJobs()[m
+[32m+[m
+[32m+[m[32m            //format the dateListed[m
+[32m+[m[32m            result.getOrElse {[m
+[32m+[m[32m                return Result.failure(it)[m
+[32m+[m[32m            }.items.forEach { job ->[m
+[32m+[m[32m                job.run { formatDateListed() }[m
+[32m+[m[32m            }[m
+ [m
+[31m-        // match jobs to a candidate's skills or professions[m
+[31m-        val profileDetails = getUserProfile().getOrElse {[m
+[31m-            return Result.failure(it)[m
+[31m-        }[m
+[32m+[m[32m            // match jobs to a candidate's skills or professions[m
+[32m+[m[32m            val profileDetails = getUserProfile().getOrElse {[m
+[32m+[m[32m                return Result.failure(it)[m
+[32m+[m[32m            }[m
+ [m
+[31m-        //try to be more flexible here[m
+[31m-        val filteredJobs = result.getOrElse {[m
+[31m-            return Result.failure(it)[m
+[31m-        }.items.filter { job -> matchJobSkills(job, profileDetails) }[m
+[32m+[m[32m            //try to be more flexible here[m
+[32m+[m[32m            val filteredJobs = result.getOrElse {[m
+[32m+[m[32m                return Result.failure(it)[m
+[32m+[m[32m            }.items.filter { job -> matchJobSkills(job, profileDetails) }[m
+ [m
+ [m
+[31m-        return@wrapEspressoIdlingResource when (filterType) {[m
+[31m-            JobFilterType.ALL_JOBS -> {[m
+[31m-                if (filteredJobs.isEmpty()) {[m
+[31m-                    result[m
+[31m-                } else {[m
+[31m-                    Result.success(JobResponse(filteredJobs))[m
+[32m+[m[32m            return@wrapEspressoIdlingResource when (filterType) {[m
+[32m+[m[32m                JobFilterType.ALL_JOBS -> {[m
+[32m+[m[32m                    if (filteredJobs.isEmpty()) {[m
+[32m+[m[32m                        result[m
+[32m+[m[32m                    } else {[m
+[32m+[m[32m                        Result.success(JobResponse(filteredJobs))[m
+[32m+[m[32m                    }[m
+[32m+[m[32m                }[m
+[32m+[m[32m                JobFilterType.LIKED_JOBS -> {[m
+[32m+[m[32m                    val likedJobs = filteredJobs.filter { job -> job.liked }[m
+[32m+[m[32m                    Result.success(JobResponse(likedJobs))[m
+                 }[m
+[31m-            }[m
+[31m-            JobFilterType.LIKED_JOBS -> {[m
+[31m-                val likedJobs = filteredJobs.filter { job -> job.liked }[m
+[31m-                Result.success(JobResponse(likedJobs))[m
+             }[m
+         }[m
+[31m-    }[m
+ [m
+     @RequiresApi(Build.VERSION_CODES.O)[m
+[31m-    override suspend fun getJobDetails(jobId: String): Result<Job> {[m
+[32m+[m[32m    override suspend fun getJobDetails(jobId: String): Result<Job> = wrapEspressoIdlingResource {[m
+         val result = dataSource.getJobDetails(jobId)[m
+ [m
+         result.getOrElse {[m
+[36m@@ -63,14 +64,14 @@[m [mclass JobRepository @Inject constructor([m
+             formatApplicationDeadline()[m
+         }[m
+ [m
+[31m-        return result[m
+[32m+[m[32m        return@wrapEspressoIdlingResource result[m
+     }[m
+ [m
+     override suspend fun likeJob(jobId: Like): Result<Unit> = dataSource.likeJob(jobId)[m
+ [m
+     override suspend fun unlikeJob(jobId: Unlike): Result<Unit> = dataSource.unlikeJob(jobId)[m
+ [m
+[31m-    override suspend fun getAppliedJobs(): Result<JobResponse> {[m
+[32m+[m[32m    override suspend fun getAppliedJobs(): Result<JobResponse> = wrapEspressoIdlingResource {[m
+         val result = dataSource.getJobs()[m
+ [m
+         val filteredResult = result.getOrElse {[m
+[36m@@ -78,7 +79,7 @@[m [mclass JobRepository @Inject constructor([m
+         }.items.filterNot { job ->[m
+             job.applicationId.isNullOrBlank()[m
+         }[m
+[31m-        return Result.success(JobResponse(filteredResult))[m
+[32m+[m[32m        return@wrapEspressoIdlingResource Result.success(JobResponse(filteredResult))[m
+     }[m
+ [m
+     private suspend fun getUserProfile(): Result<Profile> = profileDataSource.getProfile()[m

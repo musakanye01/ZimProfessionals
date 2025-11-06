@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    tools:context=".account.DeleteAccountFragment">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/title_delete_account"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_16dp"
+        android:layout_marginTop="@dimen/_16dp"
+        android:layout_marginEnd="@dimen/_16dp"
+        android:padding="@dimen/_8dp"
+        android:text="@string/title_delete_account"
+        android:textAppearance="?attr/textAppearanceHeadline6"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/deleteAccountMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_16dp"
+        android:layout_marginTop="@dimen/_16dp"
+        android:layout_marginEnd="@dimen/_16dp"
+        android:padding="@dimen/_8dp"
+        android:text="@string/confirm_account_deletion"
+        android:textAppearance="?attr/textAppearanceBody1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/title_delete_account" />
+
+    <EditText
+        android:id="@+id/text_comments"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_16dp"
+        android:autofillHints=""
+        android:hint="@string/hint_comments"
+        android:inputType="text"
+        android:padding="@dimen/_8dp"
+        android:textAppearance="?attr/textAppearanceBody2"
+        app:layout_constraintEnd_toEndOf="@+id/deleteAccountMessage"
+        app:layout_constraintStart_toStartOf="@+id/deleteAccountMessage"
+        app:layout_constraintTop_toBottomOf="@+id/deleteAccountMessage" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_confirm_deletion"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/_16dp"
+        android:text="@string/title_confirm"
+        app:layout_constraintBottom_toBottomOf="@+id/btn_cancel_deletion"
+        app:layout_constraintEnd_toStartOf="@+id/btn_cancel_deletion"
+        app:layout_constraintTop_toTopOf="@+id/btn_cancel_deletion" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_cancel_deletion"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_16dp"
+        android:layout_marginBottom="@dimen/_16dp"
+        android:text="@string/title_cancel"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/deleteAccountMessage"
+        app:layout_constraintTop_toBottomOf="@+id/text_comments" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="java.lang.String" />
+
+        <variable
+            name="job"
+            type="com.app.zimprofessionals.model.Job" />
+
+        <variable
+            name="skills"
+            type="java.util.List" />
+    </data>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".jobs.CreateJobFragment">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/top_bar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:background="?attr/colorPrimary"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/icon_navigate_up"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="@dimen/_16dp"
+                    android:layout_weight="0.2"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="@dimen/_8dp"
+                    android:src="@drawable/ic_back_arrow_white" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/text_screen_title"
+                    style="@style/TextAppearance.MaterialComponents.Headline6"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="@dimen/_8dp"
+                    android:layout_marginEnd="@dimen/_16dp"
+                    android:layout_weight="200"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:padding="@dimen/_8dp"
+                    android:text="@string/title_update_job"
+                    android:textColor="@android:color/white" />
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputJobTitle"
+                style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16dp"
+                android:layout_marginTop="@dimen/_16dp"
+                android:layout_marginEnd="@dimen/_16dp"
+                android:hint="@string/hint_job_title"
+                app:errorEnabled="true"
+                app:helperText="@string/title_required"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/top_bar">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/job_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:text="@{job.title}" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputJobType"
+                style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox.Dense.ExposedDropdownMenu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16dp"
+                android:hint="@string/hint_job_type"
+                app:errorEnabled="true"
+                app:helperText="@string/title_required"
+                app:layout_constraintEnd_toEndOf="@id/inputJobTitle"
+                app:layout_constraintStart_toStartOf="@id/inputJobTitle"
+                app:layout_constraintTop_toBottomOf="@id/inputJobTitle">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/jobType"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:text="@{job.jobType}"
+                    app:adapter="@string/job_type" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputExperienceLevel"
+                style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox.Dense.ExposedDropdownMenu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16dp"
+                android:hint="@string/hint_experience_level"
+                app:errorEnabled="true"
+                app:helperText="@string/title_required"
+                app:layout_constraintEnd_toEndOf="@id/inputJobType"
+                app:layout_constraintStart_toStartOf="@id/inputJobType"
+                app:layout_constraintTop_toBottomOf="@id/inputJobType">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/experienceLevel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:text="@{job.experienceLevel}"
+                    app:adapter="@string/experience_level" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputCurrency"
+                style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox.Dense.ExposedDropdownMenu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16dp"
+                android:hint="@string/hint_currency"
+                app:errorEnabled="true"
+                app:helperText="@string/title_required"
+                app:layout_constraintEnd_toStartOf="@id/inputAmount"
+                app:layout_constraintHorizontal_weight="1"
+                app:layout_constraintStart_toStartOf="@id/inputExperienceLevel"
+                app:layout_constraintTop_toBottomOf="@id/inputExperienceLevel">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/currency"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:text="@{job.currency}"
+                    app:adapter="@string/currency" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputAmount"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_8dp"
+                android:hint="@string/hint_salary"
+                app:errorEnabled="true"
+                app:helperText="@string/title_required"
+                app:layout_constraintBottom_toBottomOf="@id/inputCurrency"
+                app:layout_constraintEnd_toEndOf="@id/inputExperienceLevel"
+                app:layout_constraintHorizontal_weight="1.5"
+                app:layout_constraintStart_toEndOf="@id/inputCurrency"
+                app:layout_constraintTop_toTopOf="@id/inputCurrency">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/amount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal"
+                    android:maxLines="1"
+                    android:text="@{String.valueOf(job.amount)}" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputApplicationDeadline"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16dp"
+                android:hint="@string/hint_application_deadline"
+                app:errorEnabled="true"
+                app:layout_constraintEnd_toEndOf="@id/inputAmount"
+                app:layout_constraintStart_toStartOf="@id/inputCurrency"
+                app:layout_constraintTop_toBottomOf="@id/inputCurrency">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/applicationDeadline"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="date"
+                    android:maxLines="1" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputSkill1"
+                style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox.ExposedDropdownMenu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16dp"
+                android:hint="@string/hint_job_skill"
+                app:errorEnabled="true"
+                app:layout_constraintEnd_toEndOf="@id/inputApplicationDeadline"
+                app:layout_constraintStart_toStartOf="@id/inputApplicationDeadline"
+                app:layout_constraintTop_toBottomOf="@id/inputApplicationDeadline">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/skill1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:adapter="@{skills}"
+                    android:text="@{job.skill1Name}"
+                    android:inputType="text"
+                    android:maxLines="1" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputSkill2"
+                style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox.ExposedDropdownMenu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16dp"
+                android:hint="@string/hint_job_skill"
+                app:errorEnabled="true"
+                app:layout_constraintEnd_toEndOf="@id/inputSkill1"
+                app:layout_constraintStart_toStartOf="@id/inputSkill1"
+                app:layout_constraintTop_toBottomOf="@id/inputSkill1">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/skill2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    app:adapter="@{skills}"
+                    android:text="@{job.skill2Name}"
+                    android:maxLines="1" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputStatus"
+                style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox.Dense.ExposedDropdownMenu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16dp"
+                android:hint="@string/hint_job_status"
+                app:errorEnabled="true"
+                app:helperText="@string/title_required"
+                app:layout_constraintEnd_toEndOf="@id/inputSkill2"
+                app:layout_constraintStart_toStartOf="@id/inputSkill2"
+                app:layout_constraintTop_toBottomOf="@id/inputSkill2">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/jobStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:text="@{job.status}"
+                    app:adapter="@string/job_status" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputJobDescription"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16dp"
+                android:layout_marginBottom="@dimen/_16dp"
+                android:hint="@string/hint_job_description"
+                app:errorEnabled="true"
+                app:helperText="@string/title_required"
+                app:layout_constraintEnd_toEndOf="@id/inputStatus"
+                app:layout_constraintStart_toStartOf="@id/inputStatus"
+                app:layout_constraintTop_toBottomOf="@id/inputStatus">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/jobDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textMultiLine"
+                    android:text="@{job.description}" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_post_job"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16dp"
+                android:layout_marginBottom="@dimen/_100dp"
+                android:text="@string/action_update_job"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@+id/inputJobDescription"
+                app:layout_constraintStart_toStartOf="@+id/inputJobDescription"
+                app:layout_constraintTop_toBottomOf="@id/inputJobDescription" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</layout>

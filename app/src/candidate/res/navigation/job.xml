@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+   >
+
+<!--    <fragment-->
+<!--        android:id="@+id/job"-->
+<!--        android:name="com.app.zimprofessionals.jobs.JobFragment"-->
+<!--        tools:layout="@layout/fragment_job">-->
+<!--        <action-->
+<!--            android:id="@+id/toJobDetailFragment"-->
+<!--            app:destination="@id/jobDetailFragment" />-->
+<!--    </fragment>-->
+<!--    <fragment-->
+<!--        android:id="@+id/jobDetailFragment"-->
+<!--        android:name="com.app.zimprofessionals.jobs.JobDetailFragment"-->
+<!--        tools:layout="@layout/fragment_job_detail">-->
+
+<!--        <argument-->
+<!--            android:name="jobId"-->
+<!--            app:argType="string" />-->
+<!--    </fragment>-->
+
+</navigation>

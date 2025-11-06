@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/top_bar"
+    android:layout_width="match_parent"
+    android:layout_height="?attr/actionBarSize"
+    android:orientation="horizontal">
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/icon_navigate_up"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="@dimen/_16dp"
+        android:layout_weight="0.2"
+        android:padding="@dimen/_8dp"
+        android:src="@drawable/ic_back_arrow" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/text_screen_title"
+        style="@style/TextAppearance.MaterialComponents.Headline6"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="@dimen/_8dp"
+        android:layout_marginEnd="@dimen/_16dp"
+        android:layout_weight="200"
+        android:inputType="text"
+        android:maxLines="1"
+        android:padding="@dimen/_8dp"
+        tools:text="@string/fragment_container" />
+
+</androidx.appcompat.widget.LinearLayoutCompat>
